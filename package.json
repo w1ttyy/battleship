@@ -1,0 +1,27 @@
+{
+  "name": "battleship",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/w1ttyy/battleship.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/w1ttyy/battleship/issues"
+  },
+  "homepage": "https://github.com/w1ttyy/battleship#readme",
+  "devDependencies": {
+    "@babel/core": "^7.29.17",
+    "@babel/preset-env": "^7.29.17",
+    "babel-jest": "^30.5.2",
+    "jest": "^30.5.2"
+  }
+}
