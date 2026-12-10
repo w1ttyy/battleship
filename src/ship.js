@@ -3,7 +3,13 @@ export default class Ship {
     this.length = length;
   }
 
+  #hits = 0;
+
   isSunk() {
-    return false;
+    return this.#hits >= this.length;
+  }
+
+  hit() {
+    this.#hits += 1;
   }
 }

@@ -7,4 +7,9 @@ describe("Ship", () => {
   test("is not sunk when created", () => {
     expect(new Ship(3).isSunk()).toBe(false);
   });
+  test("is sunk after being hit once", () => {
+    const ship = new Ship(1);
+    ship.hit();
+    expect(ship.isSunk()).toBe(true);
+  });
 });
