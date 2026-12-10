@@ -1,10 +1,8 @@
 export default class Ship {
+  #hits = 0;
   constructor(length) {
     this.length = length;
   }
-
-  #hits = 0;
-
   isSunk() {
     return this.#hits >= this.length;
   }
