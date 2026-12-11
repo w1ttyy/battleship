@@ -4,6 +4,12 @@ describe("Gameboard", () => {
   test("reports a miss when attacking an empty cell", () => {
     const gameboard = new Gameboard();
 
-    expect(gameboard.recieiveAttack([1, 1])).toBe("miss");
+    expect(gameboard.receiveAttack([1, 1])).toBe("miss");
+  });
+  test("reports a hit when attacking a ship", () => {
+    const gameboard = new Gameboard();
+    gameboard.placeShip(1, [1, 1], "horizontal");
+
+    expect(gameboard.receiveAttack([1, 1])).toBe("hit");
   });
 });
