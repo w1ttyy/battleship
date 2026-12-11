@@ -47,4 +47,9 @@ describe("Gameboard", () => {
 
     expect(gameboard.allShipsSunk()).toBe(false);
   });
+  test("has no missed attacks when created", () => {
+    const gameboard = new Gameboard();
+
+    expect(gameboard.getMissedAttacks()).toEqual([]);
+  });
 });
