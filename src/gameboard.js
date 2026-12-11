@@ -38,4 +38,8 @@ export default class Gameboard {
       }
     }
   }
+
+  allShipsSunk() {
+    return false;
+  }
 }

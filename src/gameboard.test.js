@@ -26,4 +26,10 @@ describe("Gameboard", () => {
     expect(gameboard.receiveAttack([2, 0])).toBe("hit");
     expect(gameboard.receiveAttack([0, 2])).toBe("miss");
   });
+  test("reports not all ships sunk when a ship is not hit", () => {
+    const gameboard = new Gameboard();
+    gameboard.placeShip(1, [0, 0]);
+
+    expect(gameboard.allShipsSunk()).toBe(false);
+  });
 });
