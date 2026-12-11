@@ -15,11 +15,16 @@ export default class Gameboard {
     [null, null, null, null, null, null, null, null, null, null],
   ];
 
+  #ships = [];
+
   receiveAttack(coords) {
     const row = coords[0];
     const col = coords[1];
 
-    if (this.#board[row][col] !== null) {
+    const target = this.#board[row][col];
+
+    if (target !== null) {
+      target.hit();
       return "hit";
     } else return "miss";
   }
@@ -37,9 +42,10 @@ export default class Gameboard {
         this.#board[row + i][col] = ship;
       }
     }
+    this.#ships.push(ship);
   }
 
   allShipsSunk() {
-    return false;
+    return this.#ships.every((ship) => ship.isSunk());
   }
 }

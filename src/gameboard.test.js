@@ -32,4 +32,11 @@ describe("Gameboard", () => {
 
     expect(gameboard.allShipsSunk()).toBe(false);
   });
+  test("reports all ships sunk when every ship is hit", () => {
+    const gameboard = new Gameboard();
+    gameboard.placeShip(1, [0, 0], "horizontal");
+    gameboard.receiveAttack([0, 0]);
+
+    expect(gameboard.allShipsSunk()).toBe(true);
+  });
 });
