@@ -30,6 +30,8 @@ export default class Gameboard {
 
     const ship = new Ship(length);
 
-    this.#board[row][col] = ship;
+    for (let i = 0; i < length; i++) {
+      this.#board[row][col + i] = ship;
+    }
   }
 }
