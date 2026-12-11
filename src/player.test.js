@@ -8,10 +8,20 @@ describe("Player", () => {
     expect(player.gameboard).toBeInstanceOf(Gameboard);
   });
   test("stores its type", () => {
-    const player1 = new Player("human");
-    const player2 = new Player("computer");
+    const human = new Player("human");
+    const computer = new Player("computer");
 
-    expect(player1.type).toBe("human");
-    expect(player2.type).toBe("computer");
+    expect(human.type).toBe("human");
+    expect(computer.type).toBe("computer");
+  });
+  test("returns a move within the board", () => {
+    const computer = new Player("computer");
+
+    const [row, col] = computer.getRandomMove();
+
+    expect(row).toBeGreaterThanOrEqual(0);
+    expect(row).toBeLessThanOrEqual(9);
+    expect(col).toBeGreaterThanOrEqual(0);
+    expect(col).toBeLessThanOrEqual(9);
   });
 });

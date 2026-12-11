@@ -6,4 +6,8 @@ export default class Player {
   constructor(type) {
     this.type = type;
   }
+
+  getRandomMove() {
+    return [0, 0];
+  }
 }
