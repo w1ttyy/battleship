@@ -28,7 +28,7 @@ describe("Gameboard", () => {
   });
   test("reports not all ships sunk when a ship is not hit", () => {
     const gameboard = new Gameboard();
-    gameboard.placeShip(1, [0, 0]);
+    gameboard.placeShip(1, [0, 0], "horizontal");
 
     expect(gameboard.allShipsSunk()).toBe(false);
   });
