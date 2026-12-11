@@ -52,4 +52,10 @@ describe("Gameboard", () => {
 
     expect(gameboard.getMissedAttacks()).toEqual([]);
   });
+  test("records a missed attack when attacking an empty cell", () => {
+    const gameboard = new Gameboard();
+
+    gameboard.receiveAttack([0, 0]);
+    expect(gameboard.getMissedAttacks()).toEqual([[0, 0]]);
+  });
 });
