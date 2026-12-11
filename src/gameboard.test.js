@@ -12,10 +12,18 @@ describe("Gameboard", () => {
 
     expect(gameboard.receiveAttack([1, 1])).toBe("hit");
   });
-  test("ship is placed horzontally", () => {
+  test("ship is placed horizontally", () => {
     const gameboard = new Gameboard();
     gameboard.placeShip(3, [0, 0], "horizontal");
 
     expect(gameboard.receiveAttack([0, 2])).toBe("hit");
+    expect(gameboard.receiveAttack([2, 0])).toBe("miss");
+  });
+  test("ship is placed vertically", () => {
+    const gameboard = new Gameboard();
+    gameboard.placeShip(3, [0, 0], "vertical");
+
+    expect(gameboard.receiveAttack([2, 0])).toBe("hit");
+    expect(gameboard.receiveAttack([0, 2])).toBe("miss");
   });
 });

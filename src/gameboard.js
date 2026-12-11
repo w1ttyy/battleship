@@ -31,7 +31,11 @@ export default class Gameboard {
     const ship = new Ship(length);
 
     for (let i = 0; i < length; i++) {
-      this.#board[row][col + i] = ship;
+      if (direction === "horizontal") {
+        this.#board[row][col + i] = ship;
+      } else if (direction === "vertical") {
+        this.#board[row + i][col] = ship;
+      }
     }
   }
 }
