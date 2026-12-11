@@ -58,4 +58,12 @@ describe("Gameboard", () => {
     gameboard.receiveAttack([0, 0]);
     expect(gameboard.getMissedAttacks()).toEqual([[0, 0]]);
   });
+  test("does not allow missed attacks to be modified from outside", () => {
+    const gameboard = new Gameboard();
+
+    const missed = gameboard.getMissedAttacks();
+    missed.push([9, 9]);
+
+    expect(gameboard.getMissedAttacks()).toEqual([]);
+  });
 });
