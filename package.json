@@ -4,6 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "build": "webpack",
+    "dev": "webpack serve --open",
     "test": "jest"
   },
   "repository": {
@@ -13,7 +15,6 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
   "bugs": {
     "url": "https://github.com/w1ttyy/battleship/issues"
   },
@@ -23,6 +24,12 @@
     "@babel/preset-env": "^7.29.17",
     "@types/jest": "^30.0.0",
     "babel-jest": "^30.5.2",
-    "jest": "^30.5.2"
+    "css-loader": "^7.1.5",
+    "html-webpack-plugin": "^5.6.8",
+    "jest": "^30.5.2",
+    "style-loader": "^4.0.0",
+    "webpack": "^5.113.0",
+    "webpack-cli": "^7.3.3",
+    "webpack-dev-server": "^6.2.1"
   }
 }
