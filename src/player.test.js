@@ -24,4 +24,17 @@ describe("Player", () => {
     expect(col).toBeGreaterThanOrEqual(0);
     expect(col).toBeLessThanOrEqual(9);
   });
+  test("never returns the same move twice", () => {
+    const computer = new Player("computer");
+
+    const moves = new Set();
+    for (let i = 0; i < 100; i++) {
+      const [row, col] = computer.getRandomMove();
+      const key = `${row},${col}`;
+
+      moves.add(key);
+    }
+
+    expect(moves.size).toBe(100);
+  });
 });
