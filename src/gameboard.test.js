@@ -85,7 +85,7 @@ describe("Gameboard", () => {
 
     expect(gameboard.getCellState([0, 0])).toBe("miss");
   });
-  test.skip("cell contains hit when attacking placed ship", () => {
+  test("cell contains hit when attacking placed ship", () => {
     const gameboard = new Gameboard();
 
     gameboard.placeShip(1, [0, 0], "horizontal");

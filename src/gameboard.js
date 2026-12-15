@@ -22,7 +22,7 @@ export default class Gameboard {
   #attacks = new Set();
 
   receiveAttack([row, col]) {
-    let key = `${row}` + "," + `${col}`;
+    const key = `${row},${col}`;
     this.#attacks.add(key);
     const target = this.#board[row][col];
 
@@ -57,10 +57,14 @@ export default class Gameboard {
   }
 
   getCellState([row, col]) {
-    let key = `${row}` + "," + `${col}`;
+    const key = `${row},${col}`;
 
     if (this.#attacks.has(key)) {
-      return "miss";
+      if (this.#board[row][col] !== null) {
+        return "hit";
+      } else {
+        return "miss";
+      }
     } else if (this.#board[row][col] !== null) {
       return "ship";
     } else {
