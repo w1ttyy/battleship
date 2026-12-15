@@ -19,10 +19,7 @@ export default class Gameboard {
 
   #missedAttacks = [];
 
-  receiveAttack(coords) {
-    const row = coords[0];
-    const col = coords[1];
-
+  receiveAttack([row, col]) {
     const target = this.#board[row][col];
 
     if (target !== null) {
@@ -34,10 +31,7 @@ export default class Gameboard {
     }
   }
 
-  placeShip(length, coords, direction) {
-    const row = coords[0];
-    const col = coords[1];
-
+  placeShip(length, [row, col], direction) {
     const ship = new Ship(length);
 
     for (let i = 0; i < length; i++) {
