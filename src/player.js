@@ -13,7 +13,7 @@ export default class Player {
     let row = Math.floor(Math.random() * 10);
     let col = Math.floor(Math.random() * 10);
 
-    let key = `${row}` + "," + `${col}`;
+    let key = `${row},${col}`;
 
     while (this.#attacks.has(key)) {
       row = Math.floor(Math.random() * 10);
