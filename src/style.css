@@ -1,3 +1,14 @@
 body {
     background-color: #666;
 }
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(10, 2.5rem);
+    grid-auto-rows: 2.5rem
+}
+
+.game-boards {
+    display: flex;
+    gap: 5rem;
+}

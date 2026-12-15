@@ -1,3 +1,8 @@
 import "./style.css";
+import { renderBoard } from "./dom.js";
 
-console.log("hello");
+const playerBoard = document.querySelector("#player-board");
+const computerBoard = document.querySelector("#computer-board");
+
+renderBoard(playerBoard);
+renderBoard(computerBoard);
