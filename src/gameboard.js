@@ -19,7 +19,11 @@ export default class Gameboard {
 
   #missedAttacks = [];
 
+  #attacks = new Set();
+
   receiveAttack([row, col]) {
+    let key = `${row}` + "," + `${col}`;
+    this.#attacks.add(key);
     const target = this.#board[row][col];
 
     if (target !== null) {
@@ -53,9 +57,14 @@ export default class Gameboard {
   }
 
   getCellState([row, col]) {
-    if (this.#board[row][col] !== null) {
+    let key = `${row}` + "," + `${col}`;
+
+    if (this.#attacks.has(key)) {
+      return "miss";
+    } else if (this.#board[row][col] !== null) {
       return "ship";
+    } else {
+      return "empty";
     }
-    return "empty";
   }
 }

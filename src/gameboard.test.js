@@ -78,7 +78,7 @@ describe("Gameboard", () => {
 
     expect(gameboard.getCellState([0, 0])).toBe("ship");
   });
-  test.skip("cell contains miss when attacking empty cell", () => {
+  test("cell contains miss when attacking empty cell", () => {
     const gameboard = new Gameboard();
 
     gameboard.receiveAttack([0, 0]);
