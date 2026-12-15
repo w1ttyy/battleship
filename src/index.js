@@ -1,6 +1,6 @@
 import "./style.css";
 import { renderBoard } from "./dom.js";
-import Player from "./player.js";
+import Player from "./logic/player.js";
 
 const humanBoard = document.querySelector("#player-board");
 const computerBoard = document.querySelector("#computer-board");
