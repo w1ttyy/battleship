@@ -12,3 +12,15 @@ body {
     display: flex;
     gap: 5rem;
 }
+
+.ship {
+    background-color: green;
+}
+
+.hit {
+    background-color: orange;
+}
+
+.miss {
+    background-color: red;
+}
