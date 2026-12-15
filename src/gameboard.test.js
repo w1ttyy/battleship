@@ -71,7 +71,7 @@ describe("Gameboard", () => {
 
     expect(gameboard.getCellState([0, 0])).toBe("empty");
   });
-  test.skip("cell contains ship when ship is placed", () => {
+  test("cell contains ship when ship is placed", () => {
     const gameboard = new Gameboard();
 
     gameboard.placeShip(1, [0, 0], "horizontal");

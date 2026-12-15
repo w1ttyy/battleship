@@ -53,6 +53,9 @@ export default class Gameboard {
   }
 
   getCellState([row, col]) {
+    if (this.#board[row][col] !== null) {
+      return "ship";
+    }
     return "empty";
   }
 }
