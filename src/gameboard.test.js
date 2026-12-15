@@ -66,4 +66,31 @@ describe("Gameboard", () => {
 
     expect(gameboard.getMissedAttacks()).toEqual([]);
   });
+  test("cell is empty when gameboard is created", () => {
+    const gameboard = new Gameboard();
+
+    expect(gameboard.getCellState([0, 0])).toBe("empty");
+  });
+  test.skip("cell contains ship when ship is placed", () => {
+    const gameboard = new Gameboard();
+
+    gameboard.placeShip(1, [0, 0], "horizontal");
+
+    expect(gameboard.getCellState([0, 0])).toBe("ship");
+  });
+  test.skip("cell contains miss when attacking empty cell", () => {
+    const gameboard = new Gameboard();
+
+    gameboard.receiveAttack([0, 0]);
+
+    expect(gameboard.getCellState([0, 0])).toBe("miss");
+  });
+  test.skip("cell contains hit when attacking placed ship", () => {
+    const gameboard = new Gameboard();
+
+    gameboard.placeShip(1, [0, 0], "horizontal");
+    gameboard.receiveAttack([0, 0]);
+
+    expect(gameboard.getCellState([0, 0])).toBe("hit");
+  });
 });

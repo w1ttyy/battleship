@@ -57,4 +57,8 @@ export default class Gameboard {
   getMissedAttacks() {
     return [...this.#missedAttacks];
   }
+
+  getCellState([row, col]) {
+    return "empty";
+  }
 }
