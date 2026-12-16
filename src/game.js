@@ -40,5 +40,8 @@ export function startGame() {
 
     computer.gameboard.receiveAttack([row, col]);
     renderBoard(computerBoard, computer.gameboard, true);
+
+    human.gameboard.receiveAttack(computer.getRandomMove());
+    renderBoard(humanBoard, human.gameboard, false);
   });
 }
