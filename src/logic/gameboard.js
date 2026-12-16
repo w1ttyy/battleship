@@ -42,6 +42,17 @@ export default class Gameboard {
       return false;
     }
 
+    for (let i = 0; i < length; i++) {
+      if (direction === "horizontal" && this.#board[row][col + i] !== null) {
+        return false;
+      } else if (
+        direction === "vertical" &&
+        this.#board[row + i][col] !== null
+      ) {
+        return false;
+      }
+    }
+
     const ship = new Ship(length);
 
     for (let i = 0; i < length; i++) {

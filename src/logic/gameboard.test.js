@@ -108,4 +108,12 @@ describe("Gameboard", () => {
 
     expect(gameboard.placeShip(3, [8, 0], "vertical")).toBe(false);
   });
+  test("returns false when ships overlap", () => {
+    const gameboard = new Gameboard();
+
+    gameboard.placeShip(3, [0, 2], "vertical");
+
+    expect(gameboard.placeShip(3, [0, 0], "horizontal")).toBe(false);
+    expect(gameboard.getCellState([0, 0])).toBe("empty");
+  });
 });
