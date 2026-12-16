@@ -93,4 +93,9 @@ describe("Gameboard", () => {
 
     expect(gameboard.getCellState([0, 0])).toBe("hit");
   });
+  test("returns true when ship is placed successfully", () => {
+    const gameboard = new Gameboard();
+
+    expect(gameboard.placeShip(1, [0, 0], "horizontal")).toBe(true);
+  });
 });
