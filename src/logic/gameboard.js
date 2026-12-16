@@ -38,6 +38,8 @@ export default class Gameboard {
   placeShip(length, [row, col], direction) {
     if (direction === "horizontal" && col + length - 1 > 9) {
       return false;
+    } else if (direction === "vertical" && row + length - 1 > 9) {
+      return false;
     }
 
     const ship = new Ship(length);
