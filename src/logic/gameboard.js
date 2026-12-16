@@ -36,34 +36,38 @@ export default class Gameboard {
   }
 
   placeShip(length, [row, col], direction) {
-    if (direction === "horizontal" && col + length - 1 > 9) {
-      return false;
-    } else if (direction === "vertical" && row + length - 1 > 9) {
+    const cells = this.#getShipCells(length, [row, col], direction);
+
+    const isOutOfBounds = cells.some(([r, c]) => r > 9 || c > 9);
+    if (isOutOfBounds) {
       return false;
     }
 
-    for (let i = 0; i < length; i++) {
-      if (direction === "horizontal" && this.#board[row][col + i] !== null) {
-        return false;
-      } else if (
-        direction === "vertical" &&
-        this.#board[row + i][col] !== null
-      ) {
-        return false;
-      }
+    const isOverlapping = cells.some(([r, c]) => this.#board[r][c] !== null);
+    if (isOverlapping) {
+      return false;
     }
 
     const ship = new Ship(length);
+    cells.forEach(([r, c]) => {
+      this.#board[r][c] = ship;
+    });
+    this.#ships.push(ship);
+    return true;
+  }
+
+  #getShipCells(length, [row, col], direction) {
+    const cells = [];
 
     for (let i = 0; i < length; i++) {
       if (direction === "horizontal") {
-        this.#board[row][col + i] = ship;
+        cells.push([row, col + i]);
       } else if (direction === "vertical") {
-        this.#board[row + i][col] = ship;
+        cells.push([row + i, col]);
       }
     }
-    this.#ships.push(ship);
-    return true;
+
+    return cells;
   }
 
   allShipsSunk() {
