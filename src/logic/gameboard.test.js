@@ -98,4 +98,9 @@ describe("Gameboard", () => {
 
     expect(gameboard.placeShip(1, [0, 0], "horizontal")).toBe(true);
   });
+  test("returns false when horizontal ship is placed out of gameboard", () => {
+    const gameboard = new Gameboard();
+
+    expect(gameboard.placeShip(3, [0, 8], "horizontal")).toBe(false);
+  });
 });
