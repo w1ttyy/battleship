@@ -42,7 +42,7 @@ describe("Gameboard", () => {
   test("reports not all ships sunk when some ship is hit", () => {
     const gameboard = new Gameboard();
     gameboard.placeShip(1, [0, 0], "horizontal");
-    gameboard.placeShip(1, [1, 1], "horizontal");
+    gameboard.placeShip(1, [5, 5], "horizontal");
     gameboard.receiveAttack([0, 0]);
 
     expect(gameboard.allShipsSunk()).toBe(false);
@@ -115,5 +115,26 @@ describe("Gameboard", () => {
 
     expect(gameboard.placeShip(3, [0, 0], "horizontal")).toBe(false);
     expect(gameboard.getCellState([0, 0])).toBe("empty");
+  });
+  test("returns false when ships touch end to end", () => {
+    const gameboard = new Gameboard();
+
+    gameboard.placeShip(3, [0, 0], "horizontal");
+
+    expect(gameboard.placeShip(3, [0, 3], "horizontal")).toBe(false);
+  });
+  test("returns false when ships touch at corners", () => {
+    const gameboard = new Gameboard();
+
+    gameboard.placeShip(3, [0, 0], "horizontal");
+
+    expect(gameboard.placeShip(3, [1, 3], "vertical")).toBe(false);
+  });
+  test("returns true when ships are separated by one cell", () => {
+    const gameboard = new Gameboard();
+
+    gameboard.placeShip(3, [0, 0], "horizontal");
+
+    expect(gameboard.placeShip(3, [2, 0], "horizontal")).toBe(true);
   });
 });

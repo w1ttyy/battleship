@@ -1,5 +1,16 @@
 import Ship from "./ship.js";
 
+const DIRECTIONS = [
+  [-1, -1],
+  [-1, 0],
+  [-1, 1],
+  [0, -1],
+  [0, 1],
+  [1, -1],
+  [1, 0],
+  [1, 1],
+];
+
 export default class Gameboard {
   //10x10 gameboard array
   #board = [
@@ -21,6 +32,10 @@ export default class Gameboard {
 
   #attacks = new Set();
 
+  #isInBounds([r, c]) {
+    return r >= 0 && r <= 9 && c >= 0 && c <= 9;
+  }
+
   receiveAttack([row, col]) {
     const key = `${row},${col}`;
     this.#attacks.add(key);
@@ -38,13 +53,25 @@ export default class Gameboard {
   placeShip(length, [row, col], direction) {
     const cells = this.#getShipCells(length, [row, col], direction);
 
-    const isOutOfBounds = cells.some(([r, c]) => r > 9 || c > 9);
+    const isOutOfBounds = cells.some(([r, c]) => {
+      return !this.#isInBounds([r, c]);
+    });
     if (isOutOfBounds) {
       return false;
     }
 
     const isOverlapping = cells.some(([r, c]) => this.#board[r][c] !== null);
     if (isOverlapping) {
+      return false;
+    }
+
+    const isTouching = cells.some(([r, c]) => {
+      return DIRECTIONS.some(([dr, dc]) => {
+        const [nr, nc] = [r + dr, c + dc];
+        return this.#isInBounds([nr, nc]) && this.#board[nr][nc] !== null;
+      });
+    });
+    if (isTouching) {
       return false;
     }
 
