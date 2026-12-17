@@ -11,6 +11,8 @@ const DIRECTIONS = [
   [1, 1],
 ];
 
+const FLEET = [5, 4, 3, 3, 2];
+
 export default class Gameboard {
   //10x10 gameboard array
   #board = [
@@ -118,6 +120,20 @@ export default class Gameboard {
       return "ship";
     } else {
       return "empty";
+    }
+  }
+
+  placeShipsRandomly() {
+    for (const length of FLEET) {
+      let placed = false;
+      while (!placed) {
+        const row = Math.floor(Math.random() * 10);
+        const col = Math.floor(Math.random() * 10);
+
+        const directionNum = Math.random();
+        const direction = directionNum < 0.5 ? "horizontal" : "vertical";
+        placed = this.placeShip(length, [row, col], direction);
+      }
     }
   }
 }

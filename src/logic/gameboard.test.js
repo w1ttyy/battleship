@@ -137,4 +137,17 @@ describe("Gameboard", () => {
 
     expect(gameboard.placeShip(3, [2, 0], "horizontal")).toBe(true);
   });
+  test("places the full fleet randomly", () => {
+    const gameboard = new Gameboard();
+    gameboard.placeShipsRandomly();
+    let shipCells = 0;
+    for (let row = 0; row <= 9; row++) {
+      for (let col = 0; col <= 9; col++) {
+        if (gameboard.getCellState([row, col]) === "ship") {
+          shipCells++;
+        }
+      }
+    }
+    expect(shipCells).toBe(17);
+  });
 });
