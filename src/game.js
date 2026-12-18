@@ -1,12 +1,15 @@
 import Player from "./logic/player";
 import { renderBoard } from "./dom";
+import Gameboard from "./logic/gameboard";
 
 export function startGame() {
   const humanBoard = document.querySelector("#player-board");
   const computerBoard = document.querySelector("#computer-board");
   const winnerAnnouncement = document.querySelector("#message");
+  const startBtn = document.querySelector("#start-btn");
+  const randomizeBtn = document.querySelector("#randomize-btn");
 
-  let gameOver = false;
+  let phase = "setup";
 
   const human = new Player("human");
   const computer = new Player("computer");
@@ -17,8 +20,26 @@ export function startGame() {
   renderBoard(humanBoard, human.gameboard, false);
   renderBoard(computerBoard, computer.gameboard, true);
 
+  winnerAnnouncement.textContent = "Randomize your fleet, then press Start";
+
+  randomizeBtn.addEventListener("click", () => {
+    if (phase !== "setup") {
+      return;
+    }
+    human.gameboard = new Gameboard();
+    human.gameboard.placeShipsRandomly();
+    renderBoard(humanBoard, human.gameboard, false);
+  });
+
+  startBtn.addEventListener("click", () => {
+    phase = "playing";
+    startBtn.disabled = true;
+    randomizeBtn.disabled = true;
+    winnerAnnouncement.textContent = "Fire at the enemy board";
+  });
+
   computerBoard.addEventListener("click", (event) => {
-    if (gameOver) {
+    if (phase !== "playing") {
       return;
     }
 
@@ -41,7 +62,7 @@ export function startGame() {
 
     if (computer.gameboard.allShipsSunk()) {
       winnerAnnouncement.textContent = "Player wins the game!";
-      gameOver = true;
+      phase = "over";
       return;
     }
 
@@ -49,7 +70,7 @@ export function startGame() {
     renderBoard(humanBoard, human.gameboard, false);
     if (human.gameboard.allShipsSunk()) {
       winnerAnnouncement.textContent = "Computer wins the game!";
-      gameOver = true;
+      phase = "over";
       return;
     }
   });
