@@ -8,19 +8,31 @@ export function startGame() {
   const winnerAnnouncement = document.querySelector("#message");
   const startBtn = document.querySelector("#start-btn");
   const randomizeBtn = document.querySelector("#randomize-btn");
+  const newGameBtn = document.querySelector("#new-game-btn");
 
-  let phase = "setup";
+  let human = null;
+  let computer = null;
+  let phase = null;
 
-  const human = new Player("human");
-  const computer = new Player("computer");
+  function resetGame() {
+    phase = "setup";
+    human = new Player("human");
+    computer = new Player("computer");
+    human.gameboard.placeShipsRandomly();
+    computer.gameboard.placeShipsRandomly();
 
-  human.gameboard.placeShipsRandomly();
-  computer.gameboard.placeShipsRandomly();
+    renderBoard(humanBoard, human.gameboard, false);
+    renderBoard(computerBoard, computer.gameboard, true);
 
-  renderBoard(humanBoard, human.gameboard, false);
-  renderBoard(computerBoard, computer.gameboard, true);
+    startBtn.disabled = false;
+    randomizeBtn.disabled = false;
 
-  winnerAnnouncement.textContent = "Randomize your fleet, then press Start";
+    newGameBtn.hidden = true;
+
+    winnerAnnouncement.textContent = "Randomize your fleet, then press Start";
+  }
+
+  newGameBtn.addEventListener("click", resetGame);
 
   randomizeBtn.addEventListener("click", () => {
     if (phase !== "setup") {
@@ -62,6 +74,7 @@ export function startGame() {
 
     if (computer.gameboard.allShipsSunk()) {
       winnerAnnouncement.textContent = "Player wins the game!";
+      newGameBtn.hidden = false;
       phase = "over";
       return;
     }
@@ -70,8 +83,11 @@ export function startGame() {
     renderBoard(humanBoard, human.gameboard, false);
     if (human.gameboard.allShipsSunk()) {
       winnerAnnouncement.textContent = "Computer wins the game!";
+      newGameBtn.hidden = false;
       phase = "over";
       return;
     }
   });
+
+  resetGame();
 }
