@@ -1,26 +1,372 @@
-body {
-    background-color: #666;
+:root {
+    --bg: #020a06;
+    --screen: #03140b;
+    --phosphor: #39ff88;
+    --phosphor-dim: rgba(57, 255, 136, 0.45);
+    --phosphor-faint: rgba(57, 255, 136, 0.12);
+    --hit: #ff3b3b;
+    --text: #b8ffd6;
+    --cell: clamp(1.5rem, 3.6vw, 2.4rem);
+    --label: 1.6rem;
+    --font-display: "Black Ops One", system-ui, sans-serif;
+    --font-mono: "Share Tech Mono", ui-monospace, Consolas, monospace;
 }
 
-.board {
-    display: grid;
-    grid-template-columns: repeat(10, 2.5rem);
-    grid-auto-rows: 2.5rem
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font-mono);
+    color: var(--text);
+    background: radial-gradient(ellipse at center, #062416 0%, var(--bg) 70%);
+    background-color: var(--bg);
+}
+
+/* Scanlines over the whole screen */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    background: repeating-linear-gradient(to bottom,
+            transparent 0,
+            transparent 2px,
+            rgba(0, 0, 0, 0.22) 3px);
+}
+
+/* ---------- Header ---------- */
+
+.header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 2.5rem 1rem 1.5rem;
+    text-align: center;
+}
+
+.title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.2rem, 6vw, 3.5rem);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--phosphor);
+    text-shadow: 0 0 12px rgba(57, 255, 136, 0.6);
+}
+
+.message {
+    margin: 0;
+    min-height: 1.5em;
+    font-size: 1.1rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--phosphor);
+}
+
+.message::before {
+    content: "> ";
+    color: var(--phosphor-dim);
+}
+
+.message::after {
+    content: "_";
+    margin-left: 0.15em;
+    animation: blink 1s steps(1) infinite;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+    padding: 0.55rem 1.1rem;
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--phosphor-dim);
+    background: transparent;
+    border: 1px solid var(--phosphor-dim);
+    cursor: pointer;
+    transition: color 0.15s, background-color 0.15s, box-shadow 0.15s;
+}
+
+.btn::before {
+    content: "[ ";
+}
+
+.btn::after {
+    content: " ]";
+}
+
+.btn-primary {
+    color: var(--phosphor);
+    border-color: var(--phosphor);
+}
+
+.btn:hover:not(:disabled) {
+    color: var(--bg);
+    background: var(--phosphor);
+    box-shadow: 0 0 14px rgba(57, 255, 136, 0.6);
+}
+
+.btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.btn:focus-visible {
+    outline: 2px solid var(--phosphor);
+    outline-offset: 3px;
+}
+
+/* ---------- Board layout ---------- */
 
 .game-boards {
     display: flex;
-    gap: 5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3rem;
+    padding: 1rem 1rem 3rem;
 }
 
-.ship {
-    background-color: green;
+.board-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
-.hit {
-    background-color: orange;
+.board-title {
+    margin: 0 0 0.6rem;
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: 1rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--phosphor-dim);
 }
 
-.miss {
-    background-color: red;
+.board-frame {
+    display: grid;
+    grid-template-columns: var(--label) auto;
+    grid-template-rows: var(--label) auto;
+}
+
+.col-labels,
+.row-labels {
+    display: grid;
+    font-size: 0.8rem;
+    color: var(--phosphor-dim);
+}
+
+.col-labels {
+    grid-column: 2;
+    grid-template-columns: repeat(10, var(--cell));
+}
+
+.row-labels {
+    grid-row: 2;
+    grid-column: 1;
+    grid-auto-rows: var(--cell);
+}
+
+.col-labels span,
+.row-labels span {
+    display: grid;
+    place-items: center;
+}
+
+.board {
+    grid-row: 2;
+    grid-column: 2;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(10, var(--cell));
+    grid-auto-rows: var(--cell);
+    background: var(--screen);
+    border: 1px solid var(--phosphor-dim);
+    overflow: hidden;
+    box-shadow:
+        0 0 18px rgba(57, 255, 136, 0.15),
+        inset 0 0 30px rgba(0, 0, 0, 0.8);
+}
+
+/* Radar rings + sonar sweep on the enemy board */
+.enemy {
+    background:
+        repeating-radial-gradient(circle at center,
+            transparent 0,
+            transparent 17%,
+            rgba(57, 255, 136, 0.08) 17.4%,
+            transparent 18%),
+        var(--screen);
+}
+
+.enemy::after {
+    content: "";
+    position: absolute;
+    inset: -50%;
+    pointer-events: none;
+    background: conic-gradient(from 0deg,
+            rgba(57, 255, 136, 0.22),
+            transparent 22%);
+    animation: sweep 5s linear infinite;
+}
+
+/* ---------- Cells ---------- */
+
+.cell {
+    position: relative;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: inset 0 0 0 0.5px var(--phosphor-faint);
+    cursor: default;
+}
+
+.cell:focus-visible {
+    z-index: 2;
+    outline: 2px solid var(--phosphor);
+    outline-offset: -2px;
+}
+
+.enemy .cell.empty {
+    cursor: crosshair;
+}
+
+.enemy .cell.empty:hover {
+    background: rgba(57, 255, 136, 0.14);
+    box-shadow: inset 0 0 0 1px var(--phosphor);
+}
+
+/* ---------- Ship hull (outline style) ---------- */
+
+.ship::before,
+.hit::before {
+    content: "";
+    position: absolute;
+    border: 1.5px solid var(--phosphor);
+    background: rgba(57, 255, 136, 0.14);
+    box-shadow: 0 0 6px rgba(57, 255, 136, 0.45);
+}
+
+.horizontal::before {
+    top: 24%;
+    bottom: 24%;
+    left: 0;
+    right: 0;
+    border-left: 0;
+    border-right: 0;
+}
+
+.horizontal.start::before {
+    left: 12%;
+    border-left: 1.5px solid;
+    border-radius: 999px 0 0 999px;
+}
+
+.horizontal.end::before {
+    right: 12%;
+    border-right: 1.5px solid;
+    border-radius: 0 999px 999px 0;
+}
+
+.vertical::before {
+    left: 24%;
+    right: 24%;
+    top: 0;
+    bottom: 0;
+    border-top: 0;
+    border-bottom: 0;
+}
+
+.vertical.start::before {
+    top: 12%;
+    border-top: 1.5px solid;
+    border-radius: 999px 999px 0 0;
+}
+
+.vertical.end::before {
+    bottom: 12%;
+    border-bottom: 1.5px solid;
+    border-radius: 0 0 999px 999px;
+}
+
+.single::before {
+    inset: 24%;
+    border-radius: 999px;
+}
+
+/* ---------- Hit & miss ---------- */
+
+.hit::before {
+    border-color: var(--hit);
+    background: rgba(255, 59, 59, 0.15);
+    box-shadow: 0 0 6px rgba(255, 59, 59, 0.5);
+}
+
+.hit::after {
+    content: "";
+    position: absolute;
+    inset: 34%;
+    z-index: 1;
+    border-radius: 50%;
+    background: var(--hit);
+    box-shadow: 0 0 10px var(--hit);
+    animation: pulse 1.6s ease-in-out infinite;
+}
+
+.miss::after {
+    content: "";
+    position: absolute;
+    inset: 43%;
+    border-radius: 50%;
+    background: var(--phosphor-dim);
+}
+
+/* ---------- Animations ---------- */
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+@keyframes sweep {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes pulse {
+    50% {
+        transform: scale(0.7);
+        opacity: 0.6;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .enemy::after,
+    .hit::after,
+    .message::after {
+        animation: none;
+    }
 }

@@ -4,24 +4,60 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Battleship</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Share+Tech+Mono&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
-    <p id="message"></p>
-    <div id="ui´buttons">
-      <button id="randomize-btn">Randomize</button>
-      <button id="start-btn">Start Game</button>
-      <button id="new-game-btn" hidden>New Game</button>
-    </div>
+    <header class="header">
+      <h1 class="title">Battleship</h1>
+      <p id="message" class="message"></p>
+      <div class="controls">
+        <button id="randomize-btn" class="btn">Randomize</button>
+        <button id="start-btn" class="btn btn-primary">Start</button>
+        <button id="new-game-btn" class="btn btn-primary" hidden>
+          New game
+        </button>
+      </div>
+    </header>
 
-    <div class="game-boards">
-      <section>
-        <h2>Your board</h2>
-        <div class="board" id="player-board"></div>
+    <main class="game-boards">
+      <section class="board-section">
+        <h2 class="board-title">Your fleet</h2>
+        <div class="board-frame">
+          <div class="col-labels">
+            <span>A</span><span>B</span><span>C</span><span>D</span
+            ><span>E</span> <span>F</span><span>G</span><span>H</span
+            ><span>I</span><span>J</span>
+          </div>
+          <div class="row-labels">
+            <span>1</span><span>2</span><span>3</span><span>4</span
+            ><span>5</span> <span>6</span><span>7</span><span>8</span
+            ><span>9</span><span>10</span>
+          </div>
+          <div class="board" id="player-board"></div>
+        </div>
       </section>
-      <section>
-        <h2>Enemy board</h2>
-        <div class="board" id="computer-board"></div>
+
+      <section class="board-section">
+        <h2 class="board-title">Enemy waters</h2>
+        <div class="board-frame">
+          <div class="col-labels">
+            <span>A</span><span>B</span><span>C</span><span>D</span
+            ><span>E</span> <span>F</span><span>G</span><span>H</span
+            ><span>I</span><span>J</span>
+          </div>
+          <div class="row-labels">
+            <span>1</span><span>2</span><span>3</span><span>4</span
+            ><span>5</span> <span>6</span><span>7</span><span>8</span
+            ><span>9</span><span>10</span>
+          </div>
+          <div class="board enemy" id="computer-board"></div>
+        </div>
       </section>
-    </div>
+    </main>
   </body>
 </html>
