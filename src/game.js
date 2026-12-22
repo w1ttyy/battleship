@@ -2,6 +2,8 @@ import Player from "./logic/player";
 import { renderBoard } from "./dom";
 import Gameboard from "./logic/gameboard";
 
+const COMPUTER_DELAY = 1000;
+
 export function startGame() {
   const humanBoard = document.querySelector("#player-board");
   const computerBoard = document.querySelector("#computer-board");
@@ -79,6 +81,14 @@ export function startGame() {
       return;
     }
 
+    phase = "computer-turn";
+    winnerAnnouncement.textContent = "Enemy is aiming...";
+    setTimeout(() => {
+      computerTurn();
+    }, COMPUTER_DELAY);
+  });
+
+  function computerTurn() {
     human.gameboard.receiveAttack(computer.getRandomMove());
     renderBoard(humanBoard, human.gameboard, false);
     if (human.gameboard.allShipsSunk()) {
@@ -87,7 +97,9 @@ export function startGame() {
       phase = "over";
       return;
     }
-  });
+    phase = "playing";
+    winnerAnnouncement.textContent = "Your turn!";
+  }
 
   resetGame();
 }
