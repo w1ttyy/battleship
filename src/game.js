@@ -1,6 +1,6 @@
-import Player from "./logic/player";
-import { renderBoard } from "./dom";
-import Gameboard from "./logic/gameboard";
+import Player from "./logic/player.js";
+import { renderBoard } from "./dom.js";
+import Gameboard from "./logic/gameboard.js";
 
 const COMPUTER_DELAY = 1000;
 
@@ -83,14 +83,12 @@ export function startGame() {
 
     phase = "computer-turn";
     winnerAnnouncement.textContent = "Enemy is aiming...";
-    setTimeout(() => {
-      computerTurn();
-    }, COMPUTER_DELAY);
+    setTimeout(computerTurn, COMPUTER_DELAY);
   });
 
   function computerTurn() {
-    let move = computer.getRandomMove();
-    human.gameboard.receiveAttack(move);
+    const move = computer.getRandomMove();
+    const result = human.gameboard.receiveAttack(move);
     renderBoard(humanBoard, human.gameboard, false, move);
     if (human.gameboard.allShipsSunk()) {
       winnerAnnouncement.textContent = "Computer wins the game!";
@@ -99,7 +97,11 @@ export function startGame() {
       return;
     }
     phase = "playing";
-    winnerAnnouncement.textContent = "Your turn!";
+    if (result === "hit") {
+      winnerAnnouncement.textContent = "Enemy hit your ship! Your turn.";
+    } else {
+      winnerAnnouncement.textContent = "Enemy missed. Your turn.";
+    }
   }
 
   resetGame();
