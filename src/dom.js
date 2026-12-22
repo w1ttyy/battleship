@@ -39,7 +39,7 @@ function getShipShape(gameboard, row, col, hideShips) {
   return ["single"];
 }
 
-export function renderBoard(container, gameboard, hideShips) {
+export function renderBoard(container, gameboard, hideShips, lastShot = null) {
   container.textContent = "";
 
   for (let row = 0; row < 10; row++) {
@@ -54,6 +54,9 @@ export function renderBoard(container, gameboard, hideShips) {
 
       if (SHIP_STATES.includes(state)) {
         button.classList.add(...getShipShape(gameboard, row, col, hideShips));
+      }
+      if (lastShot !== null && lastShot[0] === row && lastShot[1] === col) {
+        button.classList.add("last-shot");
       }
 
       button.setAttribute(

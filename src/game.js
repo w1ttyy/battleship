@@ -89,8 +89,9 @@ export function startGame() {
   });
 
   function computerTurn() {
-    human.gameboard.receiveAttack(computer.getRandomMove());
-    renderBoard(humanBoard, human.gameboard, false);
+    let move = computer.getRandomMove();
+    human.gameboard.receiveAttack(move);
+    renderBoard(humanBoard, human.gameboard, false, move);
     if (human.gameboard.allShipsSunk()) {
       winnerAnnouncement.textContent = "Computer wins the game!";
       newGameBtn.hidden = false;
