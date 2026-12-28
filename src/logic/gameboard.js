@@ -11,7 +11,7 @@ const DIRECTIONS = [
   [1, 1],
 ];
 
-const FLEET = [5, 4, 3, 3, 2];
+export const FLEET = [5, 4, 3, 3, 2];
 
 export default class Gameboard {
   //10x10 gameboard array

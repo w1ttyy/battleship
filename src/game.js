@@ -1,6 +1,6 @@
 import Player from "./logic/player.js";
 import { renderBoard } from "./dom.js";
-import Gameboard from "./logic/gameboard.js";
+import Gameboard, { FLEET } from "./logic/gameboard.js";
 
 const COMPUTER_DELAY = 1000;
 
@@ -11,27 +11,41 @@ export function startGame() {
   const startBtn = document.querySelector("#start-btn");
   const randomizeBtn = document.querySelector("#randomize-btn");
   const newGameBtn = document.querySelector("#new-game-btn");
+  const rotateBtn = document.querySelector("#rotate-btn");
 
   let human = null;
   let computer = null;
   let phase = null;
+  let shipIndex = null;
+  let direction = null;
+
+  function updateSetup() {
+    const allPlaced = shipIndex === FLEET.length;
+    startBtn.disabled = !allPlaced;
+    rotateBtn.disabled = allPlaced;
+    if (allPlaced) {
+      winnerAnnouncement.textContent = "Fleet ready. Press start!";
+    } else {
+      winnerAnnouncement.textContent = `Place ship of length ${FLEET[shipIndex]} ${direction}`;
+    }
+  }
 
   function resetGame() {
     phase = "setup";
     human = new Player("human");
     computer = new Player("computer");
-    human.gameboard.placeShipsRandomly();
     computer.gameboard.placeShipsRandomly();
+    shipIndex = 0;
+    direction = "horizontal";
 
     renderBoard(humanBoard, human.gameboard, false);
     renderBoard(computerBoard, computer.gameboard, true);
 
-    startBtn.disabled = false;
     randomizeBtn.disabled = false;
 
     newGameBtn.hidden = true;
 
-    winnerAnnouncement.textContent = "Randomize your fleet, then press Start";
+    updateSetup();
   }
 
   newGameBtn.addEventListener("click", resetGame);
@@ -42,6 +56,8 @@ export function startGame() {
     }
     human.gameboard = new Gameboard();
     human.gameboard.placeShipsRandomly();
+    shipIndex = FLEET.length;
+    updateSetup();
     renderBoard(humanBoard, human.gameboard, false);
   });
 
@@ -50,6 +66,44 @@ export function startGame() {
     startBtn.disabled = true;
     randomizeBtn.disabled = true;
     winnerAnnouncement.textContent = "Fire at the enemy board";
+  });
+
+  rotateBtn.addEventListener("click", () => {
+    if (phase !== "setup") {
+      return;
+    }
+    direction = direction === "horizontal" ? "vertical" : "horizontal";
+    updateSetup();
+  });
+
+  humanBoard.addEventListener("click", (event) => {
+    if (phase !== "setup" || shipIndex === FLEET.length) {
+      return;
+    }
+    const cell = event.target;
+
+    if (!cell.classList.contains("cell")) {
+      return;
+    }
+
+    const row = Number(cell.dataset.row);
+    const col = Number(cell.dataset.col);
+
+    const placed = human.gameboard.placeShip(
+      FLEET[shipIndex],
+      [row, col],
+      direction,
+    );
+
+    if (!placed) {
+      winnerAnnouncement.textContent = "Ship can not be placed there!";
+      return;
+    }
+    shipIndex++;
+
+    renderBoard(humanBoard, human.gameboard, false);
+
+    updateSetup();
   });
 
   computerBoard.addEventListener("click", (event) => {
