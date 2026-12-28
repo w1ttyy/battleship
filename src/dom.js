@@ -67,3 +67,24 @@ export function renderBoard(container, gameboard, hideShips, lastShot = null) {
     }
   }
 }
+
+export function clearPreview(container) {
+  const cells = container.querySelectorAll(".preview-valid, .preview-invalid");
+
+  cells.forEach((cell) => {
+    cell.classList.remove("preview-valid", "preview-invalid");
+  });
+}
+
+export function showPreview(container, cells, isValid) {
+  clearPreview(container);
+  const className = isValid ? "preview-valid" : "preview-invalid";
+  for (const [row, col] of cells) {
+    const cell = container.querySelector(
+      `[data-row="${row}"][data-col="${col}"]`,
+    );
+    if (cell !== null) {
+      cell.classList.add(className);
+    }
+  }
+}

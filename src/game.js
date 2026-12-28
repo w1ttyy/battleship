@@ -1,5 +1,5 @@
 import Player from "./logic/player.js";
-import { renderBoard } from "./dom.js";
+import { clearPreview, renderBoard, showPreview } from "./dom.js";
 import Gameboard, { FLEET } from "./logic/gameboard.js";
 
 const COMPUTER_DELAY = 1000;
@@ -104,6 +104,36 @@ export function startGame() {
     renderBoard(humanBoard, human.gameboard, false);
 
     updateSetup();
+  });
+
+  humanBoard.addEventListener("mouseover", (event) => {
+    if (phase !== "setup" || shipIndex === FLEET.length) {
+      return;
+    }
+    const cell = event.target;
+
+    if (!cell.classList.contains("cell")) {
+      return;
+    }
+
+    const row = Number(cell.dataset.row);
+    const col = Number(cell.dataset.col);
+
+    const cells = human.gameboard.getShipCells(
+      FLEET[shipIndex],
+      [row, col],
+      direction,
+    );
+    const isValid = human.gameboard.canPlaceShip(
+      FLEET[shipIndex],
+      [row, col],
+      direction,
+    );
+    showPreview(humanBoard, cells, isValid);
+  });
+
+  humanBoard.addEventListener("mouseleave", () => {
+    clearPreview(humanBoard);
   });
 
   computerBoard.addEventListener("click", (event) => {
