@@ -4,6 +4,8 @@ The classic Battleship game in the browser with a retro radar look. Place your f
 
 **[Play it live](https://w1ttyy.github.io/battleship/)**
 
+![Battleship gameplay](docs/screenshot.png)
+
 ## Features
 
 - Place ships by clicking, with rotation and a live preview of valid and invalid positions
