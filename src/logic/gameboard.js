@@ -52,7 +52,7 @@ export default class Gameboard {
     }
   }
 
-  placeShip(length, [row, col], direction) {
+  canPlaceShip(length, [row, col], direction) {
     const cells = this.#getShipCells(length, [row, col], direction);
 
     const isOutOfBounds = cells.some(([r, c]) => {
@@ -74,6 +74,16 @@ export default class Gameboard {
       });
     });
     if (isTouching) {
+      return false;
+    }
+
+    return true;
+  }
+
+  placeShip(length, [row, col], direction) {
+    const cells = this.#getShipCells(length, [row, col], direction);
+
+    if (!this.canPlaceShip(length, [row, col], direction)) {
       return false;
     }
 

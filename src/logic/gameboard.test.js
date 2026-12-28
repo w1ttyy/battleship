@@ -150,4 +150,16 @@ describe("Gameboard", () => {
     }
     expect(shipCells).toBe(17);
   });
+  test("canPlaceShip returns true for valid  position without placing the ship", () => {
+    const gameboard = new Gameboard();
+    expect(gameboard.canPlaceShip(3, [0, 0], "horizontal")).toBe(true);
+    expect(gameboard.getCellState([0, 0])).toBe("empty");
+  });
+  test("canPlaceShip returns false for an invalid postion", () => {
+    const gameboard = new Gameboard();
+    gameboard.placeShip(3, [0, 0], "horizontal");
+    expect(gameboard.canPlaceShip(3, [0, 8], "horizontal")).toBe(false);
+    expect(gameboard.canPlaceShip(3, [0, 2], "horizontal")).toBe(false);
+    expect(gameboard.canPlaceShip(3, [1, 3], "horizontal")).toBe(false);
+  });
 });
